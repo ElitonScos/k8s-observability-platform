@@ -1,0 +1,26 @@
+{{- $root := . -}}
+{{- if .Values.serviceMonitor.enabled }}
+{{- range .Values.apps }}
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ .name }}
+  namespace: {{ $root.Values.namespace }}
+  labels:
+    app: {{ .name }}
+    release: {{ $root.Values.serviceMonitor.release }}
+    {{- include "app-chart.labels" $root | nindent 4 }}
+spec:
+  namespaceSelector:
+    matchNames:
+      - {{ $root.Values.namespace }}
+  selector:
+    matchLabels:
+      app: {{ .name }}
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: {{ $root.Values.serviceMonitor.interval }}
+{{- end }}
+{{- end }}

@@ -1,0 +1,12 @@
+# Helm
+*.tgz
+charts/
+# Kubeconfigs / segredos locais
+kubeconfig
+*.kubeconfig
+*.env
+# SO / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

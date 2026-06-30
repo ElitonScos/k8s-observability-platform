@@ -1,0 +1,19 @@
+{{- $root := . -}}
+{{- range .Values.apps }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .name }}
+  namespace: {{ $root.Values.namespace }}
+  labels:
+    app: {{ .name }}
+    {{- include "app-chart.labels" $root | nindent 4 }}
+spec:
+  selector:
+    app: {{ .name }}
+  ports:
+    - port: {{ .port }}
+      targetPort: {{ .port }}
+      name: http
+{{- end }}

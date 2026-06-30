@@ -1,0 +1,9 @@
+apiVersion: v2
+name: app-chart
+description: Helm chart packaging the vaultapi and eventrelay services
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+maintainers:
+  - name: Eliton Scos
+    url: https://github.com/ElitonScos

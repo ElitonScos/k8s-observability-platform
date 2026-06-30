@@ -1,0 +1,37 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: vaultapi
+  namespace: devops-platform
+  labels:
+    release: monitoring
+spec:
+  namespaceSelector:
+    matchNames:
+      - devops-platform
+  selector:
+    matchLabels:
+      app: vaultapi
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: eventrelay
+  namespace: devops-platform
+  labels:
+    release: monitoring
+spec:
+  namespaceSelector:
+    matchNames:
+      - devops-platform
+  selector:
+    matchLabels:
+      app: eventrelay
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

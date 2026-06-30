@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: eventrelay
+  namespace: devops-platform
+  labels:
+    app: eventrelay
+spec:
+  selector:
+    app: eventrelay
+  ports:
+    - port: 8080
+      targetPort: 8080
+      name: http

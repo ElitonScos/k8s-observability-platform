@@ -1,0 +1,38 @@
+namespace: devops-platform
+
+image:
+  repository: quay.io/brancz/prometheus-example-app
+  tag: v0.5.0
+  pullPolicy: IfNotPresent
+
+apps:
+  - name: vaultapi
+    replicas: 2
+    port: 8080
+    ingress:
+      enabled: true
+      host: vaultapi.localtest.me
+    hpa:
+      enabled: true
+      minReplicas: 2
+      maxReplicas: 6
+      targetCPUUtilizationPercentage: 70
+    resources:
+      requests: { cpu: "100m", memory: "64Mi" }
+      limits:   { cpu: "300m", memory: "128Mi" }
+
+  - name: eventrelay
+    replicas: 2
+    port: 8080
+    ingress:
+      enabled: false
+    hpa:
+      enabled: false
+    resources:
+      requests: { cpu: "50m", memory: "64Mi" }
+      limits:   { cpu: "250m", memory: "128Mi" }
+
+serviceMonitor:
+  enabled: true
+  release: monitoring
+  interval: 15s

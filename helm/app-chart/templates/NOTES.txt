@@ -1,0 +1,16 @@
+✅ Chart "{{ .Chart.Name }}" v{{ .Chart.Version }} instalado no namespace {{ .Values.namespace }}.
+
+Apps implantados:
+{{- range .Values.apps }}
+  - {{ .name }} ({{ .replicas }} réplicas)
+{{- end }}
+
+Verifique:
+  kubectl get pods,svc,ingress,hpa -n {{ .Values.namespace }}
+
+Acesse o app exposto (Ingress + kind mapeando a porta 80):
+{{- range .Values.apps }}
+{{- if and .ingress .ingress.enabled }}
+  http://{{ .ingress.host }}
+{{- end }}
+{{- end }}
