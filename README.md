@@ -112,22 +112,22 @@ The `vaultapi` HPA scales from 2 to 6 replicas at 70% average CPU, using metrics
 ```
 k8s-observability-platform/
 ├── kind/
-│   └── cluster-config.yaml      — local cluster with port mappings 80/443
-├── manifests/                   — raw Kubernetes manifests
+│   └── cluster-config.yaml      - local cluster with port mappings 80/443
+├── manifests/                   - raw Kubernetes manifests
 │   ├── namespace.yaml
-│   ├── postgres/                — statefulset, service, secret
-│   ├── rabbitmq/                — deployment, service
-│   ├── eventrelay/              — deployment, service, configmap
-│   └── vaultapi/                — deployment, service, ingress, hpa
-├── helm/app-chart/              — same app packaged as a Helm chart
+│   ├── postgres/                - statefulset, service, secret
+│   ├── rabbitmq/                - deployment, service
+│   ├── eventrelay/              - deployment, service, configmap
+│   └── vaultapi/                - deployment, service, ingress, hpa
+├── helm/app-chart/              - same app packaged as a Helm chart
 │   ├── Chart.yaml
 │   ├── values.yaml
-│   └── templates/               — deployment, service, ingress, hpa, servicemonitor
+│   └── templates/               - deployment, service, ingress, hpa, servicemonitor
 ├── observability/
-│   ├── values-prometheus.yaml   — kube-prometheus-stack values
-│   ├── servicemonitors.yaml     — app scraping config
-│   └── grafana-dashboard.json   — provisioned dashboard
-├── scripts/                     — 01 to 04, execution order
+│   ├── values-prometheus.yaml   - kube-prometheus-stack values
+│   ├── servicemonitors.yaml     - app scraping config
+│   └── grafana-dashboard.json   - provisioned dashboard
+├── scripts/                     - 01 to 04, execution order
 ├── Makefile
 └── README.md
 ```
